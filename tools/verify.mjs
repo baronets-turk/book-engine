@@ -8,7 +8,7 @@ const errors = [], warns = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = msg => warns.push(msg);
 const only = process.argv.slice(2).filter(a => !a.startsWith('--'));
-const noBrowser = process.argv.includes('--no-browser') || !config.verify.browser;
+const noBrowser = process.argv.includes('--no-browser') || (!config.verify.browser && !process.argv.includes('--browser'));
 const plugins = await loadPlugins();
 const byName = Object.fromEntries(plugins.map(p => [p.name, p]));
 
@@ -233,7 +233,7 @@ function seoChecks() {
     if (want && !body.includes(want)) err(where, `the chapter title “${want}” is not in the HTML`);
     if (body.trim().length < (l ? 500 : 200)) err(where, `too little text in the HTML (${body.trim().length} characters): the page must be readable without JavaScript`);
   }
-  console.log(`Checked ${n} search-engine pages in ${relative(root, siteDir) || '.'}.`);
+  console.log(`Checked ${n} search-engine pages (site folder: ${relative(root, siteDir) || 'the book folder'}).`);
 }
 
 for (const w of warns) console.log('warn: ' + w);
