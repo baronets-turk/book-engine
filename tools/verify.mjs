@@ -128,7 +128,7 @@ async function browserChecks() {
       found = [];
       await page.goto(base + q);
       await page.waitForTimeout(250);
-      if (q.startsWith('?ch=') && run.width >= 1280 && autoterms.length) {
+      if (q.startsWith('?ch=') && run.width >= 1280 && autoterms.length && config.runtime.glossaryJump) {
         const term = await page.$('.lesson .term:not(.tip)');
         if (!term) err(`browser ${run.lang} ${q}`, 'no glossary term in the text');
         else {
