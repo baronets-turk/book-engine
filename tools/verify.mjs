@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { root, config, langs, siteDir, loadLessons, loadPlugins, allBlocks, imageFiles, Ls } from './load.mjs';
 import { SITE_URL, pagePath } from './seo.mjs';
@@ -233,7 +233,7 @@ function seoChecks() {
     if (want && !body.includes(want)) err(where, `the chapter title “${want}” is not in the HTML`);
     if (body.trim().length < (l ? 500 : 200)) err(where, `too little text in the HTML (${body.trim().length} characters): the page must be readable without JavaScript`);
   }
-  console.log(`Checked ${n} search-engine pages in ${siteDir.replace(root + '/', '') || '.'}.`);
+  console.log(`Checked ${n} search-engine pages in ${relative(root, siteDir) || '.'}.`);
 }
 
 for (const w of warns) console.log('warn: ' + w);

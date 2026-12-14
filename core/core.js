@@ -887,7 +887,7 @@ function showHome() {
   const go = lessons.find(l => !chapterDone(l)) || lessons.find(l => l.id === store.last) || lessons[0];
   mainEl.innerHTML = '';
   const hero = h('section', 'hero');
-  const epi = t('epigraph') ? `<blockquote class="epi"><p>${t('epigraph')}</p><cite>${t('epigraphSrc') || ''}</cite></blockquote>` : '';
+  const epi = t('epigraph') ? `\n    <blockquote class="epi"><p>${t('epigraph')}</p><cite>${t('epigraphSrc') || ''}</cite></blockquote>` : '';
   hero.innerHTML = `<div class="hero-top"><div>
       <div class="hero-kicker">${t('author')}</div>
       <h1>${t('book')}</h1>
