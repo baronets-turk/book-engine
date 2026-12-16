@@ -105,7 +105,7 @@ function h(tag, cls, html) {
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const terms = s => String(s || '').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, k, x) => `<button type="button" class="term" data-k="${esc(k.trim().toLowerCase())}">${x || k}</button>`);
+const terms = s => String(s || '').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, k, x) => `<a class="term" role="button" tabindex="0" data-k="${esc(k.trim().toLowerCase())}">${x || k}</a>`);
 const transform = (html, opt) => richHooks.reduce((s, fn) => fn(s, opt || {}), html);
 /** A reader-visible string as HTML: the current language, [[term]] links, then every plug-in's text transform (e.g. maths). */
 const rich = (s, opt) => transform(terms(L(s)), opt);
@@ -130,7 +130,7 @@ function applyAutoTerms(html, seen) {
       const m = parts[i].match(re);
       if (m) {
         seen.add(key);
-        parts[i] = parts[i].slice(0, m.index) + `<button type="button" class="term" data-k="${esc(key)}">${m[0]}</button>` + parts[i].slice(m.index + m[0].length);
+        parts[i] = parts[i].slice(0, m.index) + `<a class="term" role="button" tabindex="0" data-k="${esc(key)}">${m[0]}</a>` + parts[i].slice(m.index + m[0].length);
       }
     }
   }
@@ -787,7 +787,11 @@ document.addEventListener('click', e => {
   if (cfg.glossaryJump && x.dataset.k && (lastPointer === 'mouse' || e.detail === 0)) { hidePop(); navigate(`${GLOSSARY_HREF()}#g-${encodeURIComponent(x.dataset.k)}`); return; }
   if (popFor === x && !pop.hidden) hidePop(); else showPop(x);
 });
-addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') hidePop();
+  const x = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.term');
+  if (x && x.tagName !== 'BUTTON') { e.preventDefault(); x.click(); }
+});
 
 let sideEl, mainEl;
 const SITE = window.BOOK_SITE || null;
